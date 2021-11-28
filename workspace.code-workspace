@@ -2,6 +2,9 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "../REF_ArduinoLIB/ros_radiocontrol_arduino"
 		}
 	],
 	"settings": {}
