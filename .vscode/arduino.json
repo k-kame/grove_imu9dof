@@ -2,6 +2,6 @@
     "port": "/dev/ttyACM0",
     "configuration": "upload_method=UploadMethod",
     "board": "OpenCR:OpenCR:OpenCR",
-    "sketch": "examples/test_6axis/test_6axis.ino",
+    "sketch": "examples/sample_node_6axis/sample_node_6axis.ino",
     "programmer": "OpenCR:dfu_util"
 }
