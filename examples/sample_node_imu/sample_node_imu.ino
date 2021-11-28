@@ -1,5 +1,5 @@
 /**
- * @file sample_node_6axis.ino
+ * @file sample_node_imu.ino
  * @author K. Kameyama (kentaro.kameyama@gmail.com)
  * @brief seeed grove IMU 9DOF(lcm20600+AK09918) 
  * https://wiki.seeedstudio.com/Grove-IMU_9DOF-lcm20600%2BAK09918/
@@ -19,7 +19,7 @@ ros::NodeHandle  nh; // instantiate the node handle
 
 geometry_msgs::Twist imu_msg;       
 
-ros::Publisher imu_6axis("imu_6axis", &imu_msg);  // instantiate publisher
+ros::Publisher imu_info("imu_info", &imu_msg);  // instantiate publisher
 
 ICM20600 icm20600(true);
 
@@ -36,7 +36,7 @@ void setup() {
     // icm20600.reset();
 
     nh.initNode();              // initialize node handle
-    nh.advertise(imu_6axis);    // advertize node handle
+    nh.advertise(imu_info);    // advertize node handle
 
     time_past = millis();
 }
@@ -55,7 +55,7 @@ void loop() {
         imu_msg.angular.y = icm20600.getAccelerationY();
         imu_msg.angular.z = icm20600.getAccelerationZ();
 
-        imu_6axis.publish( &imu_msg );
+        imu_info.publish( &imu_msg );
 
         // -------------------------
         time_past = millis();
