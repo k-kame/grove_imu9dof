@@ -13,13 +13,15 @@
 #include "ICM20600.h"
 #include <Wire.h>
 #include <ros.h>
-#include <std_msgs/String.h>
-#include <rosserial_arduino/Adc.h>
+// #include <std_msgs/String.h>
+// #include <rosserial_arduino/Adc.h>
+#include <geometry_msgs/Twist.h>
 
 ros::NodeHandle  nh; // instantiate the node handle
 
-rosserial_arduino::Adc adc_msg;       
-ros::Publisher imu_6axis("imu_6axis", &adc_msg);  // instantiate publisher
+geometry_msgs::Twist imu_msg;       
+
+ros::Publisher imu_6axis("imu_6axis", &imu_msg);  // instantiate publisher
 
 ICM20600 icm20600(true);
 
@@ -71,14 +73,14 @@ void loop() {
     // delay(600);
 
         // ROS publish
-        adc_msg.adc0 = icm20600.getGyroscopeX();
-        adc_msg.adc1 = icm20600.getGyroscopeY();
-        adc_msg.adc2 = icm20600.getGyroscopeZ();
-        adc_msg.adc3 = icm20600.getAccelerationX();
-        adc_msg.adc4 = icm20600.getAccelerationY();
-        adc_msg.adc5 = icm20600.getAccelerationZ();
+        imu_msg.linear.x  = icm20600.getGyroscopeX();
+        imu_msg.linear.y  = icm20600.getGyroscopeY();
+        imu_msg.linear.z  = icm20600.getGyroscopeZ();
+        imu_msg.angular.x = icm20600.getAccelerationX();
+        imu_msg.angular.y = icm20600.getAccelerationY();
+        imu_msg.angular.z = icm20600.getAccelerationZ();
 
-        imu_6axis.publish( &adc_msg );
+        imu_6axis.publish( &imu_msg );
 
         // -------------------------
         time_past = millis();
