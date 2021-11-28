@@ -13,8 +13,6 @@
 #include "ICM20600.h"
 #include <Wire.h>
 #include <ros.h>
-// #include <std_msgs/String.h>
-// #include <rosserial_arduino/Adc.h>
 #include <geometry_msgs/Twist.h>
 
 ros::NodeHandle  nh; // instantiate the node handle
@@ -48,30 +46,7 @@ void loop() {
     // Serial.println(icm20600.getDeviceID(), HEX);
 
     if(millis() >= time_past + INTERVAL){
-    // -------------------------
-
-    // Serial.print("x = ");
-    // Serial.print(icm20600.getGyroscopeX());
-    // Serial.println(" dps");
-    // Serial.print("y = ");
-    // Serial.print(icm20600.getGyroscopeY());
-    // Serial.println(" dps");
-    // Serial.print("z = ");
-    // Serial.print(icm20600.getGyroscopeZ());
-    // Serial.println(" dps");
-
-    // Serial.print("x = ");
-    // Serial.print(icm20600.getAccelerationX());
-    // Serial.println(" mg");
-    // Serial.print("y = ");
-    // Serial.print(icm20600.getAccelerationY());
-    // Serial.println(" mg");
-    // Serial.print("z = ");
-    // Serial.print(icm20600.getAccelerationZ());
-    // Serial.println(" mg");
-    // Serial.println("-------------------------");
-    // delay(600);
-
+        // -------------------------
         // ROS publish
         imu_msg.linear.x  = icm20600.getGyroscopeX();
         imu_msg.linear.y  = icm20600.getGyroscopeY();
